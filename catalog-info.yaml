@@ -32,7 +32,7 @@ metadata:
     # If you have GitHub integration enabled, this links the component
     # to a specific GitHub repo so Backstage can show PRs, workflows, etc.
     # Format is: "org-name/repo-name"
-    # github.com/project-slug: my-org/todo-app
+    github.com/project-slug: rjvdp-private/stage_example_app_nginx
 
 spec:
   # "type" describes what kind of component this is.
