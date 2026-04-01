@@ -1,0 +1,53 @@
+# Every Backstage file starts with these two lines.
+# They work just like Kubernetes manifests — Backstage uses the same convention.
+apiVersion: backstage.io/v1alpha1  # The version of the Backstage schema.
+kind: Component                    # We're describing a software component (a service, app, library, etc.)
+
+metadata:
+  # The unique name of this component. Used in URLs and references.
+  # Rule: lowercase, hyphens allowed, no spaces.
+  name: example-app
+
+  # The namespace is like a folder. "default" is fine until you have multiple teams
+  # needing separation. You can leave this out — it defaults to "default" anyway.
+  namespace: example-app
+
+  # A human-readable description shown in the Backstage UI.
+  description: "An example-app deployed by ArgoCD using a Helm Chart"
+
+  # Tags are free-form labels. Great for filtering in the catalog UI.
+  tags:
+    - frontend
+    - react
+    - javascript
+
+  # Annotations are key-value pairs that plugins use to connect Backstage
+  # to external systems. Think of them as "integrations config".
+  annotations:
+    # This tells the TechDocs plugin where to find the documentation.
+    # "dir:." means "look in the same directory as this file".
+    backstage.io/techdocs-ref: dir:.
+    argocd/app-name: example-app
+
+    # If you have GitHub integration enabled, this links the component
+    # to a specific GitHub repo so Backstage can show PRs, workflows, etc.
+    # Format is: "org-name/repo-name"
+    # github.com/project-slug: my-org/todo-app
+
+spec:
+  # "type" describes what kind of component this is.
+  # Common values: service (backend), website (frontend), library (shared code)
+  type: service
+
+  # "lifecycle" tells the team how mature/stable this component is.
+  # Common values: experimental, development, production, deprecated
+  lifecycle: experimental
+
+  # "owner" is WHO is responsible for this component.
+  # This MUST match the "name" of a Group or User entity in your catalog.
+  # If that Group doesn't exist yet, Backstage will show a warning — not an error.
+  owner: default/guests
+
+  # "system" groups components together under a larger umbrella.
+  # Optional, but very useful. Must match a System entity name.
+  system: default/examples
